@@ -12,6 +12,7 @@ import Avatar from "@/components/assistant/Avatar";
 
 const links = [
   { label: "Services", href: "#services" },
+  { label: "About", href: "#about" },
   { label: "How it works", href: "#workflow" },
   { label: "Voice AI", href: "#voice" },
   { label: "E-commerce", href: "#commerce" },

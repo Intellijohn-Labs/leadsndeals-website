@@ -4,7 +4,15 @@ import { site } from "@/config/site";
 import IntroDone from "./IntroDone";
 
 /** Simple, readable layout for the Privacy Policy and Terms pages. */
-export default function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
+export default function LegalPage({
+  title,
+  effective = site.legal.effective,
+  children,
+}: {
+  title: string;
+  effective?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="min-h-screen bg-ink">
       <IntroDone />
@@ -20,7 +28,7 @@ export default function LegalPage({ title, children }: { title: string; children
       </header>
       <main className="container-x max-w-[820px] py-16 sm:py-20">
         <h1 className="text-[clamp(34px,5vw,52px)] font-semibold tracking-tight text-fg">{title}</h1>
-        <p className="mt-3 text-[14px] text-muted">Effective from {site.legal.effective}</p>
+        <p className="mt-3 text-[14px] text-muted">Effective from {effective}</p>
         <div className="legal mt-10 space-y-8 text-[16px] leading-relaxed text-fg/85">{children}</div>
       </main>
       <footer className="border-t border-white/[0.06]">

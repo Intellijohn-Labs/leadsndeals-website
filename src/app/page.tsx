@@ -13,6 +13,7 @@ import Process from "@/components/sections/Process";
 import Faq from "@/components/sections/Faq";
 import Pricing from "@/components/sections/Pricing";
 import Brands from "@/components/sections/Brands";
+import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 import AssistantWidget from "@/components/assistant/AssistantWidget";
 
@@ -37,6 +38,7 @@ export default function Home() {
         <ChannelMarquee />
         <Statement />
         <Services />
+        <About />
         <Brands />
         <Workflow />
         <VoiceShowcase />

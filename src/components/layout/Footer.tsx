@@ -28,6 +28,7 @@ export default function Footer() {
           <h4 className="eyebrow text-dim">Company</h4>
           <ul className="mt-5 space-y-2.5 text-[15px]">
             {[
+              ["About us", "#about"],
               ["How it works", "#workflow"],
               ["Voice AI", "#voice"],
               ["E-commerce", "#commerce"],
@@ -98,6 +99,9 @@ export default function Footer() {
           </a>
           <a href="/terms" className="tactile hover:text-fg">
             Terms
+          </a>
+          <a href="/refund" className="tactile hover:text-fg">
+            Refund Policy
           </a>
           <a href="#" className="tactile hover:text-fg">
             Back to top ↑

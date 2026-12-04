@@ -39,6 +39,13 @@ export default function TermsPage() {
           </li>
           <li>Custom work (websites, apps, integrations, workflows) is charged as per the agreed quotation.</li>
           <li>Plans and SMS packages are prepaid. Services may be paused if payment is overdue.</li>
+          <li>
+            Refunds and cancellations follow our{" "}
+            <a className="underline" href="/refund">
+              Refund &amp; Cancellation Policy
+            </a>
+            .
+          </li>
         </ul>
       </Section>
 
