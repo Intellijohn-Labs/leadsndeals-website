@@ -25,6 +25,8 @@ export async function POST(req: Request) {
     slotDate: /^\d{4}-\d{2}-\d{2}$/.test(str(body.slotDate, 10)) ? str(body.slotDate, 10) : "",
     slotTime: /^\d{2}:\d{2}$/.test(str(body.slotTime, 5)) ? str(body.slotTime, 5) : "",
     slotLabel: str(body.slotLabel, 60),
+    // Unticked by default; "yes" only when the visitor ticks the RCS/SMS/WhatsApp/email consent box.
+    marketingOptIn: body.marketing_optin === "yes" ? "yes" : "no",
     page: req.headers.get("referer") ?? "",
     receivedAt: new Date().toISOString(),
   };

@@ -197,6 +197,18 @@ export default function Contact() {
                     <span className="eyebrow mb-2 block text-paper-muted">What would you like to automate?</span>
                     <textarea name="message" rows={3} maxLength={1500} placeholder="A sentence or two is plenty" className={`${input} resize-none`} />
                   </label>
+                  <label className="flex cursor-pointer items-start gap-3 text-[14px] leading-snug text-paper-ink sm:col-span-2">
+                    <input
+                      type="checkbox"
+                      name="marketing_optin"
+                      value="yes"
+                      className="mt-0.5 h-[18px] w-[18px] shrink-0 cursor-pointer accent-paper-ink"
+                    />
+                    <span>
+                      I allow {site.legal.tradeName} to send me messages via RCS, SMS, WhatsApp and email. I can opt out at
+                      any time by replying STOP.
+                    </span>
+                  </label>
                   <div className="flex flex-col items-start gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-[12.5px] text-paper-muted">
                       By submitting, you agree to be contacted about this request. See our{" "}
