@@ -32,12 +32,8 @@ export default function Preloader() {
     } catch {}
 
     const counter = { v: 0 };
-    const minDuration = reducedMotion ? 0.2 : repeat ? 0.5 : phone ? 1 : 1.7;
+    const minDuration = reducedMotion ? 0.2 : repeat ? 0.4 : phone ? 0.8 : 1.1;
     const fontsReady = document.fonts?.ready ?? Promise.resolve();
-    const pageReady =
-      document.readyState === "complete"
-        ? Promise.resolve()
-        : new Promise<void>((r) => window.addEventListener("load", () => r(), { once: true }));
     // "Settled": the browser has painted ~12 smooth frames in a row, i.e. all the section
     // animations have finished setting up. Ending the loader before this left phones janky.
     const settled = () =>
@@ -52,11 +48,11 @@ export default function Preloader() {
         };
         requestAnimationFrame(tick);
       });
-    // Wait for the whole page (fonts, images, scripts) and a calm main thread — capped so a
-    // slow network never traps anyone (8 s phones, 6 s desktop).
+    // Wait for fonts and a calm main thread (not every image and video), capped at 2.5 s so the
+    // hero shows fast: Google measures how soon the main picture appears.
     const ready = Promise.race([
-      Promise.all([fontsReady, pageReady]).then(settled),
-      new Promise((r) => setTimeout(r, phone ? 8000 : 6000)),
+      fontsReady.then(settled),
+      new Promise((r) => setTimeout(r, 2500)),
     ]);
     let crawl: gsap.core.Tween | null = null;
 
@@ -146,10 +142,10 @@ export default function Preloader() {
         <div className="relative w-[min(78vw,420px)]">
           {/* faint base + wiping bright logo */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo.png" alt="" className="w-full opacity-[0.12]" />
+          <img src="/_next/image?url=%2Fbrand%2Flogo.png&w=640&q=75" alt="" className="w-full opacity-[0.12]" />
           <div ref={logoMaskRef} className="absolute inset-0" style={{ clipPath: "inset(0 100% 0 0)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/logo.png" alt="" className="w-full" />
+            <img src="/_next/image?url=%2Fbrand%2Flogo.png&w=640&q=75" alt="" className="w-full" />
           </div>
         </div>
 

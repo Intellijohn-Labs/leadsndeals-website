@@ -82,6 +82,43 @@ export default function Presenter({
   const talkSrc = assistant.talk.mov || (!safari && assistant.talk.webm);
   const withTalk = Boolean(greet && talkSrc && idleSrc); // only the chat-header presenter talks
 
+  // The idle video is 1.2 MB. Outside the open chat, show the still portrait first and swap in
+  // the video only after the page has loaded and she is on screen, so it never slows the first view.
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [live, setLive] = useState(greet);
+  useEffect(() => {
+    if (live) return;
+    const el = boxRef.current;
+    if (!el) return;
+    let seen = false;
+    let loaded = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tryGo = () => seen && loaded && setLive(true);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          seen = true;
+          tryGo();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(el);
+    const onLoad = () => {
+      timer = setTimeout(() => {
+        loaded = true;
+        tryGo();
+      }, 1500);
+    };
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+    return () => {
+      io.disconnect();
+      clearTimeout(timer);
+      window.removeEventListener("load", onLoad);
+    };
+  }, [live]);
+
   /** Make exactly one video visible. */
   const showOnly = useCallback((which: "idle" | "greet" | "talk") => {
     shownRef.current = which;
@@ -175,8 +212,8 @@ export default function Presenter({
       fit === "stand" ? "object-contain object-bottom" : "object-cover object-top",
     );
     return (
-      <div className={cn("relative h-full w-full overflow-hidden", className)}>
-        {idleSrc ? (
+      <div ref={boxRef} className={cn("relative h-full w-full overflow-hidden", className)}>
+        {idleSrc && live ? (
           <video
             ref={idleRef}
             autoPlay={!withGreeting}

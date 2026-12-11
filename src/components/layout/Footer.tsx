@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-white/[0.06] pt-20">
       <div className="container-x grid gap-12 pb-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <Image src="/brand/logo.png" alt={site.legalName} width={1082} height={284} className="h-14 w-auto" />
+          <Image src="/brand/logo.png" alt={site.legalName} width={1082} height={284} sizes="220px" className="h-14 w-auto" />
           <p className="mt-6 max-w-[360px] text-[15px] leading-relaxed text-muted">{site.description}</p>
         </div>
         <div className="md:col-span-3">
