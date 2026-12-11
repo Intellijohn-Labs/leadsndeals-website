@@ -7,6 +7,7 @@ import Statement from "@/components/sections/Statement";
 import Services from "@/components/sections/Services";
 import Workflow from "@/components/sections/Workflow";
 import VoiceShowcase from "@/components/sections/VoiceShowcase";
+import { launched } from "@/config/site";
 import Commerce from "@/components/sections/Commerce";
 import Industries from "@/components/sections/Industries";
 import Process from "@/components/sections/Process";
@@ -41,7 +42,7 @@ export default function Home() {
         <About />
         <Brands />
         <Workflow />
-        <VoiceShowcase />
+        {launched.voice && <VoiceShowcase />}
         <Commerce />
         <Industries />
         <Process />

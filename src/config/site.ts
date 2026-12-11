@@ -68,7 +68,13 @@ export interface Service {
   status?: "coming-soon";
 }
 
-export const services: Service[] = [
+/**
+ * Services or brands that are not live yet stay hidden everywhere (cards, menu, FAQ, Lia's prompt)
+ * until switched on here. Google RCS review rejects sites that advertise "coming soon" services.
+ */
+export const launched = { voice: false, callcall: false };
+
+const allServices: Service[] = [
   {
     key: "whatsapp",
     title: "WhatsApp Automation",
@@ -151,6 +157,8 @@ export const services: Service[] = [
     points: ["Android & iOS", "Bookings, orders & loyalty", "Push notifications"],
   },
 ];
+
+export const services = allServices.filter((s) => s.status !== "coming-soon" || launched.voice);
 
 /* ---------- Pricing (from the Leadsndeals × WAAU brochure; INR, 18% GST extra) ---------- */
 
@@ -252,7 +260,7 @@ export const assistant = {
   talk: { webm: "" as string, mov: "" as string },
 };
 
-export const faqs = [
+const allFaqs = [
   {
     q: "Do you use the official WhatsApp Business API?",
     a: "Yes. We set up your number on the official WhatsApp Business API, get your message templates approved and connect it to your chatbot and workflows.",
@@ -278,3 +286,5 @@ export const faqs = [
     a: "WhatsApp chatbot plans start at ₹999/month (₹2,999 and ₹4,999 plans add AI voice replies, CRM, Instagram, Facebook, webchat and payments). Direct SMS starts at ₹0.15 per SMS. All prices are + 18% GST — see the Pricing section. Websites, apps, CRM and custom workflows are quoted after a free demo.",
   },
 ] as const;
+
+export const faqs = allFaqs.filter((f) => launched.voice || !f.q.includes("Voice AI"));

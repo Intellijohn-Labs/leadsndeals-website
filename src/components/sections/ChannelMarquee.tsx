@@ -10,7 +10,6 @@ import {
   Database,
   Globe,
   MessageSquareText,
-  PhoneCall,
   ShoppingBag,
   Sheet,
   Store,
@@ -25,7 +24,6 @@ const rowA: Item[] = [
   { label: "Instagram", icon: InstagramIcon, color: "#e1306c" },
   { label: "Messenger", icon: MessengerIcon, color: "#4f8cff" },
   { label: "Website chat", icon: Globe, color: "#f2c21b" },
-  { label: "Voice AI", icon: PhoneCall, color: "#a78bfa" },
   { label: "Direct SMS", icon: MessageSquareText, color: "#38bdf8" },
 ];
 const rowB: Item[] = [

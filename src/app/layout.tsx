@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     "Instagram automation",
     "Facebook Messenger chatbot",
     "website chatbot",
-    "Voice AI agent",
     "Direct SMS",
     "n8n automation",
     "WhatsApp e-commerce",

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { services, site, whatsappLink } from "@/config/site";
+import { launched, services, site, whatsappLink } from "@/config/site";
 import PixelReveal from "@/components/motion/PixelReveal";
 
 export default function Footer() {
@@ -30,7 +30,7 @@ export default function Footer() {
             {[
               ["About us", "#about"],
               ["How it works", "#workflow"],
-              ["Voice AI", "#voice"],
+              ...(launched.voice ? [["Voice AI", "#voice"]] : []),
               ["E-commerce", "#commerce"],
               ["FAQ", "#faq"],
               ["Contact", "#contact"],

@@ -88,6 +88,9 @@ function Card({ s, i, onOpen }: { s: Service; i: number; onOpen: (k: Service["ke
  * then settle into a readable 4 × 2 grid. Hovering any card lifts it.
  * Below 1024 px: a swipeable row instead of a pinned scene.
  */
+const numberWord = (n: number) =>
+  ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"][n] ?? String(n);
+
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -102,7 +105,7 @@ export default function Services() {
       const n = cards.length;
       const mid = (n - 1) / 2;
       const gap = 18;
-      const cols = n > 8 ? 5 : 4; // 10 services → 5 × 2 grid
+      const cols = n > 8 ? 5 : 4; // 9–10 services → 5 × 2 grid
       const rows = Math.ceil(n / cols);
 
       const size = () => {
@@ -210,7 +213,7 @@ export default function Services() {
               className="display text-[clamp(38px,5.6vw,76px)]"
               lines={[
                 <>
-                  Ten ways to never
+                  {numberWord(services.length)} ways to never
                 </>,
                 "miss a customer.",
               ]}

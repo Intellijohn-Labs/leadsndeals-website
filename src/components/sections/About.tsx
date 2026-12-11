@@ -56,9 +56,8 @@ export default function About() {
               only the conversations that are ready to buy.
             </p>
             <p>
-              Our own products power the work: <b className="text-fg">WAAU</b> for WhatsApp automation,{" "}
-              <b className="text-fg">DirectSMS</b> for bulk and transactional SMS, and <b className="text-fg">CallCall.in</b>{" "}
-              for automated voice calls (coming soon). We work with co-operative banks and public institutions, retailers and
+              Our own products power the work: <b className="text-fg">WAAU</b> for WhatsApp automation and{" "}
+              <b className="text-fg">DirectSMS</b> for bulk and transactional SMS. We work with co-operative banks and public institutions, retailers and
               bakeries, clinics, real estate, education, events and travel businesses.
             </p>
           </div>

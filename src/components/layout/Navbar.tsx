@@ -7,14 +7,14 @@ import Image from "next/image";
 import MagneticButton from "@/components/motion/MagneticButton";
 import { openAssistant, useApp } from "@/components/providers/Providers";
 import { cn } from "@/lib/utils";
-import { assistant } from "@/config/site";
+import { assistant, launched } from "@/config/site";
 import Avatar from "@/components/assistant/Avatar";
 
 const links = [
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
   { label: "How it works", href: "#workflow" },
-  { label: "Voice AI", href: "#voice" },
+  ...(launched.voice ? [{ label: "Voice AI", href: "#voice" }] : []),
   { label: "E-commerce", href: "#commerce" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },

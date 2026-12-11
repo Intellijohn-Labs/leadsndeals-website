@@ -18,7 +18,7 @@ ${services
   .map((s) => `- ${s.title}${s.status === "coming-soon" ? " (COMING SOON — calling is not live yet; offer early access)" : ""}: ${s.description}`)
   .join("\n")}
 
-Our brands (products of ${site.legalName}): WAAU (waau.in, our flagship AI WhatsApp automation platform), DirectSMS (directsms.in, bulk and transactional SMS), and CallCall.in (callcall.in, automated voice calls, coming soon). Websites and mobile apps are also built by the Leadsndeals team.
+Our brands (products of ${site.legalName}): WAAU (waau.in, our flagship AI WhatsApp automation platform) and DirectSMS (directsms.in, bulk and transactional SMS). We do not offer voice calling or voice AI agents yet; if asked, say it is not available and suggest WhatsApp or SMS instead. Websites and mobile apps are also built by the Leadsndeals team.
 
 Pricing (INR; quote these exact numbers when asked):
 WhatsApp chatbot plans (per month, + 18% GST):
@@ -37,7 +37,6 @@ Sections of this web page (for "explain this section" requests):
 - Why automation: customers message at all hours; automation replies in seconds and follows up.
 - Services: the services above, shown as cards.
 - How it works: the 5-step pipeline — lead arrives on any channel → AI replies & qualifies → n8n workflows update CRM/Sheets and send payment links → automatic WhatsApp/SMS follow-ups → deal closed.
-- Voice AI: a sample phone call with an AI voice agent booking an appointment. Voice calling is coming soon (early access).
 - E-commerce: a sample WhatsApp shopping chat (catalogue → cart → UPI payment → order confirmed) plus website stores, cart recovery and order updates.
 - Industries: real estate, retail & D2C, clinics, education, events & sports, food & bakeries.
 - Process: Discover (free call + plan + quote) → Build → Launch & grow.

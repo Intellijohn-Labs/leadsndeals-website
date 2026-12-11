@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import TextMask from "@/components/motion/TextMask";
+import { launched } from "@/config/site";
 
 type Brand = {
   name: string;
@@ -11,7 +12,7 @@ type Brand = {
   logo: React.ReactNode;
 };
 
-const brands: Brand[] = [
+const allBrands: Brand[] = [
   {
     name: "WAAU",
     what: "AI WhatsApp automation: chatbots, voice-note replies, campaigns, a shared inbox and WhatsApp stores.",
@@ -41,19 +42,21 @@ const brands: Brand[] = [
   },
 ];
 
+const brands = allBrands.filter((b) => b.name !== "CallCall.in" || launched.callcall);
+
 /** Our brands: the Leadsndeals product family, with each product's own logo. */
 export default function Brands() {
   return (
     <section id="brands" data-section="Our brands" className="relative bg-paper py-24 text-paper-ink sm:py-32">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <TextMask className="display text-[clamp(36px,5vw,64px)]" lines={["One company.", "Three ways to grow."]} />
+          <TextMask className="display text-[clamp(36px,5vw,64px)]" lines={["One company.", `${brands.length === 3 ? "Three" : "Two"} ways to grow.`]} />
           <p className="max-w-[380px] text-[15.5px] leading-relaxed text-paper-muted">
             Leadsndeals Intelligent Automations helps businesses reach customers on every channel, through our own products.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`mt-14 grid gap-5 sm:grid-cols-2 ${brands.length === 3 ? "lg:grid-cols-3" : ""}`}>
           {brands.map((b) => {
             const flagship = b.badge === "Flagship";
             const inner = (
