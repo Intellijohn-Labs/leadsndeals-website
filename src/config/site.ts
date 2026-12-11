@@ -31,7 +31,7 @@ export const site = {
     district: "Ernakulam",
     state: "Kerala",
     pin: "683578",
-    effective: "26 November 2026",
+    effective: "11 December 2026",
   },
 
   social: {

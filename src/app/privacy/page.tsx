@@ -37,6 +37,15 @@ export default function PrivacyPage() {
             number, WhatsApp profile name and the messages you send.
           </li>
           <li>
+            <b>RCS Business Messaging:</b> when you receive or reply to our RCS messages (rich messages in your phone&apos;s
+            Messages app), we receive your mobile number, the messages you send, the buttons and suggested replies you tap,
+            and any location, images or files you choose to share. We also receive delivery and read receipts, typing
+            indicators, and the result of checks on whether your number can receive RCS messages.
+          </li>
+          <li>
+            <b>SMS:</b> your mobile number, the messages we send you and delivery reports from the telecom operator.
+          </li>
+          <li>
             <b>Technical data:</b> basic server logs (such as IP address, browser type and time of visit) kept by our
             hosting provider for security and troubleshooting.
           </li>
@@ -47,7 +56,8 @@ export default function PrivacyPage() {
       <Section title="3. Why we use it">
         <ul className="list-disc space-y-2 pl-5">
           <li>To respond to your enquiry, confirm your demo booking and call or message you about it.</li>
-          <li>To answer your questions through Lia and our WhatsApp assistant.</li>
+          <li>To answer your questions through Lia and our WhatsApp, RCS and SMS messaging.</li>
+          <li>To send the messages you have agreed to receive, and to know whether they were delivered and read.</li>
           <li>To keep a record of your enquiry in our customer management system so our team can follow up.</li>
           <li>To keep the website secure and working properly.</li>
         </ul>
@@ -60,10 +70,13 @@ export default function PrivacyPage() {
       <Section title="4. Service providers we use">
         <p>To run these features, your data is processed by trusted providers acting on our instructions:</p>
         <ul className="list-disc space-y-2 pl-5">
-          <li>Vercel (website hosting)</li>
+          <li>Our hosting provider (cloud servers that run this website)</li>
           <li>Anthropic (generates Lia&apos;s chat replies)</li>
           <li>Google Gemini (transcribes voice input)</li>
           <li>WAAU / Meta WhatsApp Business Platform (sends and receives WhatsApp messages)</li>
+          <li>Google RCS Business Messaging (sends and receives RCS messages)</li>
+          <li>Our RCS and SMS messaging partners (aggregators) that connect us to Google and the telecom networks</li>
+          <li>Mobile network operators (carriers) that deliver RCS and SMS messages to your phone</li>
           <li>Our workflow automation (n8n) and customer management system, where enquiries are stored</li>
         </ul>
         <p>Some of these providers may store or process data outside India, with appropriate safeguards.</p>
@@ -83,7 +96,11 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-2 pl-5">
           <li>ask what personal data we hold about you and how it is used;</li>
           <li>ask us to correct, update or delete it;</li>
-          <li>withdraw your consent at any time (for WhatsApp, reply STOP);</li>
+          <li>
+            withdraw your consent at any time: for WhatsApp or RCS messages, reply STOP (or tap the unsubscribe option where
+            shown); for SMS, follow the opt-out instruction in the message or contact us. After you opt out we stop sending
+            you messages on that channel unless you choose to subscribe again;
+          </li>
           <li>nominate another person to exercise these rights on your behalf;</li>
           <li>raise a grievance with us, and if unresolved, with the Data Protection Board of India.</li>
         </ul>

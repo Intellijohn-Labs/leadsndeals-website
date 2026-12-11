@@ -24,7 +24,8 @@ export default function TermsPage() {
 
       <Section title="2. Our services">
         <p>
-          We provide WhatsApp, Instagram, Facebook and website chatbots, bulk and transactional SMS, e-commerce stores,
+          We provide WhatsApp, Instagram, Facebook and website chatbots, RCS Business Messaging, bulk and transactional
+          SMS, e-commerce stores,
           workflow automation, CRM integrations, website and mobile app development, and related support, as described on
           this website or in your quotation.
         </p>
@@ -52,13 +53,22 @@ export default function TermsPage() {
       <Section title="4. Your responsibilities">
         <ul className="list-disc space-y-2 pl-5">
           <li>
-            Use our services only for lawful purposes and in line with the WhatsApp Business, Meta and TRAI/DLT rules
-            that apply to your messages.
+            Use our services only for lawful purposes and in line with the WhatsApp Business and Meta policies, Google&apos;s
+            RCS Business Messaging (RBM) policies and acceptable-use rules, and the TRAI/DLT rules that apply to your
+            messages.
           </li>
-          <li>Message only people who have agreed to hear from you, and honour opt-out requests.</li>
+          <li>
+            Message only people who have agreed to hear from you. Before sending RCS messages you must have the
+            recipient&apos;s opt-in, and you must honour opt-out requests (such as STOP) straight away.
+          </li>
+          <li>
+            Do not send prohibited content, including spam, misleading or fraudulent messages, illegal products or
+            services, gambling, adult content, or anything that breaks Meta&apos;s, Google&apos;s or the telecom
+            operators&apos; rules.
+          </li>
           <li>
             Provide accurate business details and the approvals needed for setup (for example Meta business
-            verification, message templates and DLT registration for SMS).
+            verification, RCS agent and brand verification, message templates and DLT registration for SMS).
           </li>
           <li>You are responsible for the content you send through our services and for keeping your login details safe.</li>
         </ul>
@@ -66,9 +76,11 @@ export default function TermsPage() {
 
       <Section title="5. Third-party platforms">
         <p>
-          Our services rely on platforms such as Meta (WhatsApp, Instagram, Facebook), telecom operators, payment
-          gateways and cloud providers. Their availability, policies, approvals and pricing are outside our control, and we
-          are not responsible for interruptions or changes caused by them.
+          Our services rely on platforms such as Meta (WhatsApp, Instagram, Facebook), Google (RCS Business Messaging),
+          mobile network operators (carriers), messaging partners, payment gateways and cloud providers. Meta, Google and
+          the carriers review and approve business accounts, RCS agents and message templates, and may reject, limit or
+          suspend them under their own policies. Their availability, policies, approvals and pricing are outside our
+          control, and we are not responsible for interruptions or changes caused by them.
         </p>
       </Section>
 
