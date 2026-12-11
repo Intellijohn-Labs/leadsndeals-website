@@ -38,6 +38,7 @@ export default function TermsPage() {
             WhatsApp message charges follow Meta&apos;s published rates, which may change. AI usage may be charged
             separately, as stated in your plan.
           </li>
+          <li>RCS message charges follow Google&apos;s and the mobile carriers&apos; rates, which may change.</li>
           <li>Custom work (websites, apps, integrations, workflows) is charged as per the agreed quotation.</li>
           <li>Plans and SMS packages are prepaid. Services may be paused if payment is overdue.</li>
           <li>

@@ -37,6 +37,11 @@ export default function PrivacyPage() {
             number, WhatsApp profile name and the messages you send.
           </li>
           <li>
+            <b>Instagram and Facebook Messenger:</b> when you message our Instagram or Facebook page, comment on our posts,
+            or chat with a chatbot we run on these platforms, we receive your profile name, your account ID on that
+            platform (a page-scoped ID from Meta) and the messages you send.
+          </li>
+          <li>
             <b>RCS Business Messaging:</b> when you receive or reply to our RCS messages (rich messages in your phone&apos;s
             Messages app), we receive your mobile number, the messages you send, the buttons and suggested replies you tap,
             and any location, images or files you choose to share. We also receive delivery and read receipts, typing
@@ -74,6 +79,7 @@ export default function PrivacyPage() {
           <li>Anthropic (generates Lia&apos;s chat replies)</li>
           <li>Google Gemini (transcribes voice input)</li>
           <li>WAAU / Meta WhatsApp Business Platform (sends and receives WhatsApp messages)</li>
+          <li>Meta Platforms (Instagram and Facebook Messenger messages)</li>
           <li>Google RCS Business Messaging (sends and receives RCS messages)</li>
           <li>Our RCS and SMS messaging partners (aggregators) that connect us to Google and the telecom networks</li>
           <li>Mobile network operators (carriers) that deliver RCS and SMS messages to your phone</li>
@@ -132,6 +138,35 @@ export default function PrivacyPage() {
 
       <Section title="10. Changes to this policy">
         <p>We may update this policy from time to time. The latest version will always be available on this page.</p>
+      </Section>
+
+      <Section id="data-deletion" title="11. Data deletion">
+        <p>
+          You can ask us to delete the personal data we hold about you at any time, including data we received through
+          WhatsApp, Instagram, Facebook Messenger, RCS, SMS, our website forms or our chat assistant. To do this:
+        </p>
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>
+            Email <a className="underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a> with the
+            subject &ldquo;Delete my data&rdquo;, or send the message &ldquo;Delete my data&rdquo; to us on WhatsApp,
+            Instagram or Facebook Messenger.
+          </li>
+          <li>
+            Tell us the phone number, email address, or Instagram/Facebook profile name you used with us, so we can find
+            your records.
+          </li>
+          <li>We may reply to confirm the request comes from you before deleting anything.</li>
+          <li>
+            We delete your data from our customer management system, workflow automation and chat records within 30 days
+            and confirm by email or message when it is done.
+          </li>
+        </ol>
+        <p>
+          We may keep a minimal record where the law requires it (for example invoices and tax records), or to note that
+          you asked not to be contacted again. You can also remove our app&apos;s access from your Facebook account under
+          Settings &amp; privacy &rarr; Settings &rarr; Apps and websites; this stops new data reaching us but does not
+          delete data we already hold, so please also send us the request above.
+        </p>
       </Section>
     </LegalPage>
   );
